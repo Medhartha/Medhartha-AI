@@ -102,7 +102,7 @@ promptForm.addEventListener('submit', event => { event.preventDefault(); const t
 document.getElementById('copy-prompt').addEventListener('click', async () => { try { await navigator.clipboard.writeText(document.getElementById('prompt-output').textContent); document.getElementById('copy-status').textContent = 'Copied! Paste it into your AI assistant.'; } catch (_) { document.getElementById('copy-status').textContent = 'Select the prompt above and copy it manually.'; } });
 
 // Compact, multi-page proposal for review.
-document.querySelector('.nav nav').innerHTML = '<a href="index.html">Home</a><a href="index.html#prompt-lab">Prompt Lab</a><a href="ai-drops.html">AI Quickies</a><a href="about.html">About</a><a href="contact.html">Contact</a>';
+document.querySelector('.nav nav').innerHTML = '<a href="index.html">Home</a><a href="job-application-engine.html">Job Application Engine</a><a href="index.html#prompt-lab">Prompt Lab</a><a href="ai-drops.html">AI Quickies</a><a href="about.html">About</a><a href="contact.html">Contact</a>';
 document.querySelector('.nav-button').href = 'contact.html'; document.querySelector('.nav-button').textContent = 'Get in touch';
 heroButtons[1].href = 'ai-drops.html'; heroButtons[1].textContent = 'Explore AI Quickies';
 document.querySelector('.statement').remove(); document.querySelector('#drops').remove(); document.querySelector('.journey').remove(); document.querySelector('.proposed-workshop').remove(); document.querySelector('.join').remove();
@@ -170,6 +170,13 @@ simpleLab.addEventListener('submit', event => {
 
 // Use natural, task-specific instructions instead of a labelled form summary.
 const polishedLab = simpleLab.cloneNode(true); simpleLab.replaceWith(polishedLab);
+const productFeature = document.createElement('section');
+productFeature.className = 'medhartha-feature shell';
+productFeature.innerHTML = `<div class="feature-copy"><p class="eyebrow muted">A MEDHARTHA DIGITAL RESOURCE</p><h2>Your next application deserves <em>a better strategy.</em></h2><p>Meet The Job Application Engine: a six-step AI workflow to help you understand a role, tailor your application and prepare for interviews.</p><a class="button solid" href="job-application-engine.html">Explore the Job Application Engine <span>→</span></a><p class="feature-meta">18-page digital guide · ₹299 one-time</p></div><a class="feature-cover" href="job-application-engine.html" aria-label="Explore The Job Application Engine"><img src="job-application-engine-cover.webp" alt="The Job Application Engine by Medhartha"></a>`;
+document.getElementById('prompt-lab').before(productFeature);
+const productFeatureStyle = document.createElement('style');
+productFeatureStyle.textContent = `.medhartha-feature{margin-top:0;margin-bottom:45px;padding:44px;display:grid;grid-template-columns:1fr .78fr;align-items:center;gap:55px;background:#e5ece1}.medhartha-feature h2{font:500 clamp(32px,3.5vw,46px)/1.08 'Playfair Display',serif;letter-spacing:-.045em;margin:14px 0}.medhartha-feature h2 em{color:#7d9278}.medhartha-feature .feature-copy>p:not(.eyebrow){color:#53685b;line-height:1.6;max-width:530px}.medhartha-feature .feature-meta{font-size:12px;margin:15px 0 0}.feature-cover img{display:block;width:100%;height:auto;box-shadow:10px 10px 0 #c9d8c5}@media(max-width:760px){.medhartha-feature{grid-template-columns:1fr;padding:28px;gap:28px}.medhartha-feature h2{font-size:34px}}`;
+document.head.appendChild(productFeatureStyle);
 const polishedTemplates = {
   writing: {intro:'Act as an experienced writing partner.', deliver:'Write a clear, natural first draft suited to the intended reader. Use the requested tone and length if provided. Include a subject line when appropriate, followed by one shorter alternative. Preserve my meaning and avoid generic corporate language.'},
   learning: {intro:'Act as a patient, skilled teacher.', deliver:'Explain the subject in clear, everyday language. Start with a simple analogy, then break the idea into three manageable parts. Include a practical example and finish with three questions I can use to check my understanding.'},
